@@ -1,0 +1,14 @@
+﻿@inject IHttpContextAccessor HttpContextAccessor
+@{
+    ViewData["Title"] = "Home Page";
+    string fullName = HttpContextAccessor.HttpContext!.User.Identity!.Name!;
+    string userName = HttpContextAccessor.HttpContext!
+                .User.Claims!
+                .FirstOrDefault(x => x.Type == "UserName")!
+                .Value;
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome, @userName</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
